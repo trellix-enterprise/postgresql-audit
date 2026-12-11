@@ -3392,7 +3392,7 @@ void generate_version_file()
 
 	AUDIT_DEBUG_LOG("plugin version_filename: [%s]", version_filename);
 
-	if (mkdir(location, 0777) < 0 && errno != EEXIST)
+	if (mkdir(location, 0755) < 0 && errno != EEXIST)
 	{
 #if PG_VERSION_NUM >= 120000
 		const char *error_string = strerror(errno);
@@ -3404,7 +3404,7 @@ void generate_version_file()
 		AUDIT_ERROR_LOG("Error mkdir: [%s]", strerror(errno));
 #endif
 	}
-	(void) chmod(location, 0777);
+	(void) chmod(location, 0755);
 
 	FILE *fp = fopen(version_filename, "w");
 	if (NULL == fp)
