@@ -3423,7 +3423,7 @@ void generate_version_file()
 	{
 		fclose(fp);
 	}
-	(void) chmod(version_filename, 0777);
+	(void) chmod(version_filename, 0644);
 }
 
 
